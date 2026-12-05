@@ -2,13 +2,14 @@
 import MainLayout from "./Main.astro";
 
 type Props = {
-	htmlTitle?: string;
-	htmlDescription?: string;
-	title: string;
-	lastUpdated?: number | string;
+    htmlTitle?: string;
+    htmlDescription?: string;
+    title: string;
+    lastUpdated?: number | string;
+    author?: string;
 };
 
-const { htmlTitle, htmlDescription, title, lastUpdated } = Astro.props;
+const { htmlTitle, htmlDescription, title, lastUpdated, author } = Astro.props;
 ---
 
 <style lang="scss">
@@ -22,21 +23,18 @@ const { htmlTitle, htmlDescription, title, lastUpdated } = Astro.props;
     lastUpdated={lastUpdated}
 >
     <div class="title-container">
-        <h1>
-            {title}
-        </h1>
-        {
-            lastUpdated && (
-                <p class="updated-date">
-                    Last updated{" "}
-                    {new Date(lastUpdated).toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                    })}
-                </p>
-            )
-        }
+        <h1>{title}</h1>
+        {lastUpdated && (
+            <p class="updated-date">
+                Last updated{" "}
+                {new Date(lastUpdated).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                })}
+            </p>
+        )}
+        {author && <p class="updated-date">By {author}</p>}
     </div>
     <slot />
 </MainLayout>

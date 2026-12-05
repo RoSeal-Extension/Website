@@ -14,6 +14,16 @@ export default function Alerts() {
 	});
 
 	return (
+		<div class="alerts-container" role="alert">
+			<div class="alert alert-primary">
+					<a
+						class="alert-link text-link"
+						href={`/discontinuation-notice`}
+					>
+						RoSeal has been discontinued. Click here for more information.
+					</a>
+				</div>
+				{/*
 		<Show when={latestVersionToDisplay}>
 			<div class="alerts-container" role="alert">
 				<div class="alert alert-primary">
@@ -27,6 +37,7 @@ export default function Alerts() {
 					is out!
 				</div>
 			</div>
-		</Show>
+		</Show>*/}
+		</div>
 	);
 }

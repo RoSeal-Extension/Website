@@ -1,0 +1,174 @@
+---
+import Document from "../layouts/Document.astro";
+---
+
+<style lang="scss">
+    .alternatives-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75em;
+        margin-top: 0.5em;
+
+        .list-item {
+            padding-left: 0.75em;
+            border-left: 3px solid var(--background-border-color);
+
+            p {
+                margin: 0;
+            }
+
+            .item-name {
+                display: inline-flex;
+                font-weight: bold;
+
+                &::after {
+                    content: ":";
+                }
+            }
+        }
+    }
+
+    .export-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75em;
+        margin-top: 0.75em;
+
+        .btn-primary {
+            &:disabled {
+                background-color: var(--background-2-color);
+                color: var(--text-color-secondary);
+                cursor: not-allowed;
+            }
+
+            &[data-roseal-export-status="pending"] {
+                opacity: 0.6;
+                cursor: progress;
+            }
+        }
+    }
+
+    .export-hint {
+        margin-top: 0.5em;
+        font-size: 14px;
+    }
+
+    .export-error {
+        display: none;
+        color: #d93025;
+    }
+
+    /* roseal.ts enables the buttons when RoSeal is installed */
+    .section:has(.export-actions .btn-primary:not(:disabled)) .install-hint {
+        display: none;
+    }
+
+    .section:has([data-roseal-export-status="error"]) .export-error {
+        display: block;
+    }
+
+    .small {
+        font-size: 12px;
+        margin-top: 1em;
+    }
+</style>
+
+<Document
+    title="RoSeal Discontinuation Notice"
+    lastUpdated={1758764950451}
+    author="juliaoverflow"
+>
+    <div class="section">
+        <p>
+            I've gradually lost interest in the Roblox platform, and with it, my
+            interest in developing RoSeal. As the only core contributor, and
+            without anyone I can trust to take over maintenance, I'm sad to
+            announce that I am discontinuing RoSeal. It has been a great four
+            years working on RoSeal and helping the Roblox community, and I'm
+            grateful for all the support I've received along the way.
+        </p>
+    </div>
+    <div class="section">
+        <p>
+            Starting December 12th, 2026, the extension will be unlisted. For a
+            few months afterwards, it will remain available on the Chrome Web
+            Store and Microsoft Edge Add-ons to anyone with a direct link. The
+            GitHub repositories will be archived and remain available
+            indefinitely.
+        </p>
+    </div>
+    <div class="section">
+        <p>
+            If you'd like to switch to another Roblox extension, I recommend the
+            following:
+        </p>
+        <ul class="alternatives-list">
+            <li class="list-item">
+                <p>
+                    <span class="item-name">
+                        <a class="text-link" href="https://www.rovalra.com">
+                            RoValra
+                        </a>
+                    </span>
+                    an open-source, actively maintained Roblox extension with
+                    multiple contributors, which is working on bringing RoSeal's
+                    features over.
+                </p>
+            </li>
+            <li class="list-item">
+                <p>
+                    <span class="item-name">
+                        <a
+                            class="text-link"
+                            href="https://github.com/steinann/RoAvatar"
+                        >
+                            RoAvatar
+                        </a>
+                    </span>
+                    an open-source remake of the Roblox avatar editor with new
+                    and improved features.
+                </p>
+            </li>
+        </ul>
+    </div>
+    <div class="section">
+        <p>
+            Use these buttons with the latest version of RoSeal to export your
+            data.
+        </p>
+        <div class="export-actions">
+            <button
+                type="button"
+                class="btn-primary"
+                data-roseal-export="accounts"
+                disabled
+            >
+                Download Accounts Manager accounts
+            </button>
+            <button
+                type="button"
+                class="btn-primary"
+                data-roseal-export="data"
+                disabled
+            >
+                Download other data
+            </button>
+        </div>
+        <p class="export-hint install-hint">
+            Install or update RoSeal to download your data.
+        </p>
+        <p class="export-hint">
+            The accounts file contains your login sessions. Never share it with
+            anyone.
+        </p>
+        <p class="export-hint export-error">
+            Something went wrong while exporting your data. Please try again.
+        </p>
+    </div>
+    <div class="section">
+        <p class="small">
+            This notice is unrelated to the recent legal action Roblox took
+            against Corestrap.
+        </p>
+    </div>
+</Document>
